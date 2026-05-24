@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Memórias e Emoções</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0f0f14;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    .bg{
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top left,#ff4fa320,transparent 30%),
+      radial-gradient(circle at bottom right,#8b5cf620,transparent 30%),
+      #0f0f14;
+      z-index:-5;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    header{
+      position:relative;
+      padding:120px 20px 100px;
+      text-align:center;
+      overflow:hidden;
+    }
+
+    .hero-bg{
+      position:absolute;
+      inset:0;
+
+      background:
+      linear-gradient(rgba(10,10,15,0.72),rgba(10,10,15,0.80)),
+      url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+      z-index:-3;
+
+      transform:scale(1.05);
+    }
+
+    .hero-glow{
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:#ff4fa340;
+      border-radius:50%;
+      filter:blur(100px);
+      top:-180px;
+      left:-120px;
+      z-index:-2;
+    }
+
+    .hero-glow2{
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:#8b5cf640;
+      border-radius:50%;
+      filter:blur(100px);
+      bottom:-180px;
+      right:-120px;
+      z-index:-2;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:50px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      font-size:13px;
+      margin-bottom:25px;
+      letter-spacing:0.5px;
+    }
+
+    header h1{
+      font-size:52px;
+      line-height:1.15;
+      max-width:920px;
+      margin:auto;
+      margin-bottom:25px;
+      font-weight:700;
+    }
+
+    .gradient{
+      background:linear-gradient(90deg,#ff4fa3,#c084fc);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    header p{
+      max-width:760px;
+      margin:auto;
+      color:#e5e7eb;
+      font-size:19px;
+      line-height:1.8;
+      font-weight:300;
+    }
+
+    .hero-buttons{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:18px 34px;
+      border-radius:18px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:linear-gradient(90deg,#ff4fa3,#8b5cf6);
+      color:white;
+      box-shadow:0 10px 30px rgba(255,79,163,0.35);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px);
+    }
+
+    .btn-secondary{
+      border:1px solid rgba(255,255,255,0.1);
+      background:rgba(255,255,255,0.05);
+      color:white;
+      backdrop-filter:blur(12px);
+    }
+
+    section{
+      padding:90px 20px;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:44px;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#cbd5e1;
+      font-size:18px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(18px);
+      border-radius:28px;
+      padding:35px;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      border-color:#ff4fa3;
+    }
+
+    .card span{
+      font-size:42px;
+      display:block;
+      margin-bottom:10px;
+    }
+
+    .card h3{
+      margin:18px 0;
+      font-size:24px;
+    }
+
+    .card p{
+      color:#d1d5db;
+      line-height:1.7;
+    }
+
+    .pricing{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .price-box{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(18px);
+      border-radius:30px;
+      padding:42px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .price-box h3{
+      font-size:30px;
+      margin-bottom:18px;
+    }
+
+    .price-box p{
+      color:#d1d5db;
+      line-height:1.7;
+      margin-bottom:28px;
+    }
+
+    .price{
+      font-size:58px;
+      font-weight:700;
+      margin-bottom:28px;
+
+      background:linear-gradient(90deg,#ff4fa3,#c084fc);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .pix{
+      margin-top:40px;
+      background:rgba(34,197,94,0.12);
+      border:1px solid rgba(34,197,94,0.35);
+      padding:22px;
+      border-radius:20px;
+      text-align:center;
+      color:#bbf7d0;
+      font-weight:500;
+    }
+
+    .form-box{
+      max-width:850px;
+      margin:auto;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(18px);
+      padding:45px;
+      border-radius:35px;
+    }
+
+    input,
+    textarea{
+      width:100%;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:18px;
+      border-radius:18px;
+      margin-bottom:20px;
+      color:white;
+      font-size:16px;
+    }
+
+    input::placeholder,
+    textarea::placeholder{
+      color:#cbd5e1;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      margin-top:60px;
+    }
+
+    .stat-box{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:25px;
+      padding:30px;
+      text-align:center;
+      backdrop-filter:blur(18px);
+    }
+
+    .stat-box h3{
+      font-size:38px;
+      margin:10px 0;
+      color:#ff4fa3;
+    }
+
+    .stat-box p{
+      color:#d1d5db;
+    }
+
+    .whatsapp-float{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      background:#25d366;
+      color:white;
+      text-decoration:none;
+      padding:16px 22px;
+      border-radius:50px;
+      font-weight:600;
+      box-shadow:0 10px 25px rgba(0,0,0,0.35);
+      z-index:999;
+      transition:0.3s;
+    }
+
+    .whatsapp-float:hover{
+      transform:scale(1.05);
+    }
+
+    footer{
+      padding:45px 20px;
+      text-align:center;
+      color:#cbd5e1;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    @media(max-width:768px){
+
+      header{
+        padding:90px 20px 80px;
+      }
+
+      header h1{
+        font-size:36px;
+      }
+
+      header p{
+        font-size:17px;
+      }
+
+      .section-title h2{
+        font-size:34px;
+      }
+
+      .price{
+        font-size:46px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<a class="whatsapp-float" href="https://wa.me/5531982975174">
+  💬 Suporte
+</a>
+
+<header>
+
+  <div class="hero-bg"></div>
+
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="container">
+
+    <div class="tag">
+      ✨ Homenagens Emocionais Personalizadas
+    </div>
+
+    <h1>
+      Transformamos <span class="gradient">histórias reais</span>
+      em músicas e vídeos inesquecíveis.
+    </h1>
+
+    <p>
+      Criações emocionantes para aniversários, casamentos,
+      chá de bebê, nascimento, formaturas, dia dos namorados
+      e homenagens únicas feitas para tocar o coração.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a class="btn btn-primary" href="https://wa.me/5531982975174">
+        📲 Falar no WhatsApp
+      </a>
+
+      <a class="btn btn-secondary" href="#planos">
+        🎵 Ver Planos
+      </a>
+
+    </div>
+
+    <div class="stats">
+
+      <div class="stat-box">
+        🎵
+        <h3>1156+</h3>
+        <p>Músicas entregues</p>
+      </div>
+
+      <div class="stat-box">
+        🎬
+        <h3>987+</h3>
+        <p>Vídeos entregues</p>
+      </div>
+
+      <div class="stat-box">
+        💖
+        <h3>1560+</h3>
+        <p>Clientes satisfeitos</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+<section>
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>💖 Como Funciona</h2>
+
+      <p>
+        Um processo simples para transformar emoções em memórias eternas.
+      </p>
+
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <span>📝</span>
+
+        <h3>Conte sua história</h3>
+
+        <p>
+          Envie nomes, momentos especiais, emoções e detalhes importantes da homenagem.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <span>🎵</span>
+
+        <h3>Criamos sua música</h3>
+
+        <p>
+          Produzimos uma música emocionante personalizada baseada na sua história real.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <span>🎬</span>
+
+        <h3>Receba sua homenagem</h3>
+
+        <p>
+          Você recebe tudo diretamente no WhatsApp de forma rápida e emocionante.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- OCASIÕES -->
+
+    <div style="margin-top:80px;">
+
+      <div class="section-title">
+
+        <h2>🎉 Ocasiões Especiais</h2>
+
+        <p>
+          Criamos homenagens emocionantes para todos os momentos especiais da vida.
+        </p>
+
+      </div>
+
+      <div class="cards">
+
+        <div class="card">
+          <span>🎂</span>
+          <h3>Aniversários</h3>
+          <p>Transforme aniversários em momentos inesquecíveis.</p>
+        </div>
+
+        <div class="card">
+          <span>💍</span>
+          <h3>Casamentos</h3>
+          <p>Homenagens românticas e cinematográficas.</p>
+        </div>
+
+        <div class="card">
+          <span>👶</span>
+          <h3>Nascimento</h3>
+          <p>Memórias emocionantes da chegada de um bebê.</p>
+        </div>
+
+        <div class="card">
+          <span>🎓</span>
+          <h3>Formaturas</h3>
+          <p>Conquistas eternizadas em música e vídeo.</p>
+        </div>
+
+        <div class="card">
+          <span>💘</span>
+          <h3>Dia dos Namorados</h3>
+          <p>Surpreenda quem você ama com emoção.</p>
+        </div>
+
+        <div class="card">
+          <span>🍼</span>
+          <h3>Chá de Bebê</h3>
+          <p>Momentos doces transformados em lembranças.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="planos">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>✨ Escolha Sua Experiência</h2>
+
+      <p>
+        Homenagens criadas para emocionar e marcar momentos especiais.
+      </p>
+
+    </div>
+
+    <div class="pricing">
+
+      <div class="price-box">
+
+        <h3>🎵 Música Personalizada</h3>
+
+        <p>
+          Música emocional personalizada para aniversários,
+          casamentos, chá de bebê e histórias especiais.
+        </p>
+
+        <div class="price">R$69</div>
+
+        <a class="btn btn-primary" href="https://mpago.la/22dN6uD">
+          🎵 Comprar Agora
+        </a>
+
+      </div>
+
+      <div class="price-box">
+
+        <h3>🎬 Música + Vídeo Narrado</h3>
+
+        <p>
+          Vídeo emocional cinematográfico narrando sua história
+          junto com música personalizada exclusiva.
+        </p>
+
+        <div class="price">R$129</div>
+
+        <a class="btn btn-primary" href="https://mpago.la/2BH72Zf">
+          🎬 Comprar Agora
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="pix">
+      📲 Após o pedido, você também pode pagar via Pix diretamente pelo WhatsApp.
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>💌 Conte Sua História</h2>
+
+      <p>
+        Preencha as informações e transforme sua homenagem em algo inesquecível.
+      </p>
+
+    </div>
+
+    <div class="form-box">
+
+      <input type="text" placeholder="Seu nome">
+
+      <input type="text" placeholder="Seu WhatsApp">
+
+      <input type="text" placeholder="Ocasião (casamento, aniversário, chá de bebê...)">
+
+      <textarea rows="6" placeholder="Conte sua história, emoções e detalhes especiais..."></textarea>
+
+      <a class="btn btn-primary" href="https://wa.me/5531982975174">
+        📲 Enviar Informações
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section>
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>💖 Clientes Emocionados</h2>
+
+      <p>
+        Histórias reais de pessoas que transformaram momentos especiais em memórias eternas.
+      </p>
+
+    </div>
+
+    <div class="cards">
+
+      <!-- RELATO 1 -->
+
+      <div class="card" style="text-align:center;">
+
+        <img
+          src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400&auto=format&fit=crop"
+          alt="Gabriel"
+          style="
+            width:95px;
+            height:95px;
+            border-radius:50%;
+            object-fit:cover;
+            margin-bottom:18px;
+            border:3px solid #ff4fa3;
+          "
+        >
+
+        <h3>Gabriel Souza</h3>
+
+        <p style="
+          color:#ffd166;
+          font-size:18px;
+          margin-bottom:15px;
+          letter-spacing:2px;
+        ">
+          ⭐⭐⭐⭐⭐
+        </p>
+
+        <p>
+          “Fiz uma homenagem para minha mãe e ela chorou ouvindo a música.
+          Foi surreal a emoção. O vídeo ficou com qualidade de cinema.”
+        </p>
+
+      </div>
+
+      <!-- RELATO 2 -->
+
+      <div class="card" style="text-align:center;">
+
+        <img
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400&auto=format&fit=crop"
+          alt="Isabela"
+          style="
+            width:95px;
+            height:95px;
+            border-radius:50%;
+            object-fit:cover;
+            margin-bottom:18px;
+            border:3px solid #c084fc;
+          "
+        >
+
+        <h3>Isabela Martins</h3>
+
+        <p style="
+          color:#ffd166;
+          font-size:18px;
+          margin-bottom:15px;
+          letter-spacing:2px;
+        ">
+          ⭐⭐⭐⭐⭐
+        </p>
+
+        <p>
+          “Pedi uma homenagem de aniversário e ficou muito mais lindo do que imaginei.
+          Atendimento rápido e extremamente emocionante.”
+        </p>
+
+      </div>
+
+      <!-- RELATO 3 -->
+
+      <div class="card" style="text-align:center;">
+
+        <img
+          src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop"
+          alt="Monique"
+          style="
+            width:95px;
+            height:95px;
+            border-radius:50%;
+            object-fit:cover;
+            margin-bottom:18px;
+            border:3px solid #ff4fa3;
+          "
+        >
+
+        <h3>Monique Fernandes</h3>
+
+        <p style="
+          color:#ffd166;
+          font-size:18px;
+          margin-bottom:15px;
+          letter-spacing:2px;
+        ">
+          ⭐⭐⭐⭐⭐
+        </p>
+
+        <p>
+          “Meu namorado ficou sem palavras quando viu o vídeo.
+          Parecia algo feito por uma produtora profissional. Recomendo demais.”
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
